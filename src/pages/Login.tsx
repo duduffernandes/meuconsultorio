@@ -17,7 +17,7 @@ export default function Login() {
         const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
         if (error) setMsg('E-mail ou senha inválidos.')
       } else if (modo === 'cadastrar') {
-        const { data, error } = await supabase.auth.signUp({ email, password: senha, options: { data: { nome } } })
+        const { data, error } = await supabase.auth.signUp({ email, password: senha, options: { data: { nome }, emailRedirectTo: window.location.href.split('#')[0] } })
         if (error) setMsg(error.message)
         else if (!data.session) setMsg('Cadastro feito! Confirme pelo link enviado ao seu e-mail.')
       } else {
