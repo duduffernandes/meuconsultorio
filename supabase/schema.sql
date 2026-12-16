@@ -173,6 +173,11 @@ begin
   end loop;
 end $$;
 
+-- Permissões da API: somente usuários logados (nunca anônimos)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+revoke all on all tables in schema public from anon;
+
 -- =========================================================
 -- Storage: bucket privado para anexos e fotos
 -- Arquivos salvos em  <uid do médico>/<paciente>/<arquivo>
