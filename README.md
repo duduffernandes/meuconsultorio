@@ -33,7 +33,7 @@ Prontuário eletrônico para consultório de ginecologia. Site estático (React 
 
 ### 2. GitHub (site)
 1. Envie este código para um repositório no GitHub (branch `main`).
-2. No repositório: **Settings → Secrets and variables → Actions → New repository secret** e crie os dois segredos `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+2. A URL e a chave pública do Supabase já estão em `src/lib.ts`. Para usar outro projeto, troque-as ali ou crie os *secrets* `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (**Settings → Secrets and variables → Actions**).
 3. **Settings → Pages → Source: GitHub Actions**.
 4. Vá em **Actions** e rode o workflow *Publicar no GitHub Pages* (ou faça um novo push). O endereço aparece ao final.
 

@@ -1,7 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+// Dados públicos do projeto Supabase (a chave "publishable" pode ficar no site:
+// a proteção dos dados vem do login + Row Level Security).
+// Podem ser trocados pelas variáveis VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY.
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://xyjbwdwaeeiletnirxki.supabase.co'
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'sb_publishable_0_bGyaq3zG2Yj7Q9gvblKA_Wn2_twbv'
 
 export const configurado = Boolean(url && key)
 export const supabase = createClient(url || 'https://exemplo.supabase.co', key || 'chave')
